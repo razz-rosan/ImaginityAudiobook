@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#E8E655"/>
+  <rect x="24" y="24" width="552" height="552" fill="none" stroke="#141413" stroke-width="1.5" opacity="0.25"/>
+  <line x1="300" y1="84" x2="300" y2="240" stroke="#141413" stroke-width="1.5" opacity="0.3"/>
+  <line x1="300" y1="360" x2="300" y2="516" stroke="#141413" stroke-width="1.5" opacity="0.3"/>
+  <line x1="84" y1="300" x2="240" y2="300" stroke="#141413" stroke-width="1.5" opacity="0.3"/>
+  <line x1="360" y1="300" x2="516" y2="300" stroke="#141413" stroke-width="1.5" opacity="0.3"/>
+  <circle cx="300" cy="300" r="118" fill="#141413"/>
+  <text x="300" y="292" text-anchor="middle" font-family="Georgia, serif" font-size="62" font-weight="700" fill="#E8E655" letter-spacing="2">05</text>
+  <text x="300" y="334" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#FAF9F5" letter-spacing="4">CHAPTER 5</text>
+  <text x="300" y="548" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#141413" letter-spacing="3" opacity="0.75">ALCHEMY · PART FIVE</text>
+</svg>
