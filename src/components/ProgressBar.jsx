@@ -81,7 +81,7 @@ export default function ProgressBar({
         aria-valuenow={Math.floor(displayedTime)}
         onPointerDown={handlePointerDown}
         onKeyDown={handleKeyDown}
-        className={`group relative flex h-7 w-full items-center touch-none ${
+        className={`group relative flex h-10 sm:h-8 w-full items-center touch-none ${
           disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
         }`}
       >
@@ -97,8 +97,8 @@ export default function ProgressBar({
           <div
             className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.55)] transition-transform ${
               isDragging
-                ? 'h-4 w-4 scale-110'
-                : 'h-3 w-3 scale-90 opacity-90 group-hover:scale-110 group-hover:opacity-100'
+                ? 'h-4 w-4 scale-115'
+                : 'h-3.5 w-3.5 sm:h-3 sm:w-3 sm:scale-90 opacity-95 group-hover:scale-110 group-hover:opacity-100'
             }`}
             style={{ left: `${progressPct}%` }}
           />

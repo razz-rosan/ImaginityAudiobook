@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { CheckCircle2, Disc3, Pause, Play } from 'lucide-react';
+import { CheckCircle2, Disc3, FileText, Pause, Play } from 'lucide-react';
 import { usePlayer } from '../context/AudioPlayerContext';
 import { formatTime } from '../utils/formatTime';
 
@@ -97,6 +97,13 @@ export default function ChapterCard({ chapter, index }) {
           {!status.completed && status.inProgress && (
             <span className="inline-flex items-center rounded-full bg-[#E8E655]/45 px-2.5 py-0.5 text-[11px] font-semibold text-neutral-900">
               {formatTime(remainingSeconds)} left
+            </span>
+          )}
+
+          {chapter.summaryPdf && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-medium text-neutral-600">
+              <FileText className="h-3 w-3" />
+              Summary + PDF
             </span>
           )}
         </div>

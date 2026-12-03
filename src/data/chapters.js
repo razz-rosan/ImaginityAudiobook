@@ -1,10 +1,22 @@
 /**
  * Centralized book and chapter configuration.
  *
- * To replace any chapter's audio file or image:
- * 1. Place the new file inside `public/audio/` or `public/images/`.
- * 2. Update the corresponding `audioSrc` or `image` path below.
+ * Each chapter object combines:
+ * - id, numberLabel, title, description, durationSeconds
+ * - audioSrc: static MP3 path inside `public/audio/`
+ * - image: static artwork path inside `public/images/`
+ * - summaryPdf: static PDF path inside `public/summaries/` (or null if pending)
+ * - summary: extracted summary paragraphs array
+ * - keyTakeaways: extracted key takeaways array ({ title, description })
  */
+
+import { SUMMARIES_PART_1 } from './summaries/part1.js';
+import { SUMMARIES_PART_2 } from './summaries/part2.js';
+
+const SUMMARY_LOOKUP = {
+  ...SUMMARIES_PART_1,
+  ...SUMMARIES_PART_2,
+};
 
 export const BOOK_INFO = {
   title: 'Alchemy',
@@ -22,98 +34,106 @@ export const BOOK_INFO = {
     { label: 'Author', value: 'Rory Sutherland' },
     { label: 'Sections', value: '9 Audio Parts' },
     { label: 'Total Duration', value: '5 hr 01 min' },
-    { label: 'Format', value: 'Unabridged MP3 Audio' },
+    { label: 'Format', value: 'Unabridged MP3 + Summaries' },
   ],
 };
 
-export const CHAPTERS = [
+const BASE_CHAPTERS = [
   {
     id: 1,
     slug: 'introduction',
     numberLabel: 'Introduction',
     shortLabel: 'INTRO',
-    title: 'Introduction',
-    description: 'Opening reflections on why real-world human decision-making defies pure logic.',
+    title: 'Introduction: Cracking the (Human) Code',
+    description: 'Why human decisions follow psycho-logic rather than pure spreadsheet rationality.',
     durationSeconds: 2732, // 45:32
     audioSrc: '/audio/introduction.mp3',
     image: '/images/introduction.svg',
+    summaryPdf: '/summaries/introduction-summary.pdf',
   },
   {
     id: 2,
     slug: 'chapter-1',
     numberLabel: 'Chapter 1',
     shortLabel: '01',
-    title: 'Chapter 1',
-    description: 'First part of the audiobook exploring perception, value, and hidden psychology.',
+    title: 'Chapter 1: On the Uses and Abuses of Reason',
+    description: 'The limits of narrow logic, broken binoculars, and psychological moonshots.',
     durationSeconds: 2584, // 43:04
     audioSrc: '/audio/chapter-01.mp3',
     image: '/images/chapter-01.svg',
+    summaryPdf: '/summaries/chapter-01-summary.pdf',
   },
   {
     id: 3,
     slug: 'chapter-2',
     numberLabel: 'Chapter 2',
     shortLabel: '02',
-    title: 'Chapter 2',
-    description: 'Second part examining counterintuitive solutions and behavioral framing.',
+    title: "Chapter 2: An Alchemist's Tale",
+    description: 'Alchemy of semantics, universal design, and why less is sometimes more.',
     durationSeconds: 3320, // 55:20
     audioSrc: '/audio/chapter-02.mp3',
     image: '/images/chapter-02.svg',
+    summaryPdf: '/summaries/chapter-02-summary.pdf',
   },
   {
     id: 4,
     slug: 'chapter-3',
     numberLabel: 'Chapter 3',
     shortLabel: '03',
-    title: 'Chapter 3',
-    description: 'Third part on signaling, trust, and why seemingly wasteful choices work.',
+    title: 'Chapter 3: Signalling',
+    description: 'Costly signalling, trust, continuation probability, and why branding creates accountability.',
     durationSeconds: 1886, // 31:26
     audioSrc: '/audio/chapter-03.mp3',
     image: '/images/chapter-03.svg',
+    summaryPdf: '/summaries/chapter-03-summary.pdf',
   },
   {
     id: 5,
     slug: 'chapter-4',
     numberLabel: 'Chapter 4',
     shortLabel: '04',
-    title: 'Chapter 4',
-    description: 'Fourth part on unconscious heuristics and the power of context.',
+    title: 'Chapter 4: Subconscious Hacking',
+    description: 'Placebo effects, self-placebbing, reframing, and influencing our own perceptions.',
     durationSeconds: 1921, // 32:01
     audioSrc: '/audio/chapter-04.mp3',
     image: '/images/chapter-04.svg',
+    summaryPdf: '/summaries/chapter-04-summary.pdf',
   },
   {
     id: 6,
     slug: 'chapter-5',
     numberLabel: 'Chapter 5',
     shortLabel: '05',
-    title: 'Chapter 5',
-    description: 'Fifth part exploring magic, placebos, and psychological satisfaction.',
+    title: 'Chapter 5: Satisficing',
+    description: 'Why being approximately right and avoiding worst-case outcomes beats optimizing.',
     durationSeconds: 1800, // 30:00
     audioSrc: '/audio/chapter-05.mp3',
     image: '/images/chapter-05.svg',
+    summaryPdf: '/summaries/chapter-05-summary.pdf',
   },
   {
     id: 7,
     slug: 'chapter-6',
     numberLabel: 'Chapter 6',
     shortLabel: '06',
-    title: 'Chapter 6',
-    description: 'Sixth part investigating creativity versus conventional optimization.',
+    title: 'Chapter 6: Psychophysics',
+    description: 'How sensory cues, language, context, and effort reshape perceived value and taste.',
     durationSeconds: 1938, // 32:18
     audioSrc: '/audio/chapter-06.mp3',
     image: '/images/chapter-06.svg',
+    summaryPdf: '/summaries/chapter-06-summary.pdf',
   },
   {
     id: 8,
     slug: 'chapter-7',
     numberLabel: 'Chapter 7',
     shortLabel: '07',
-    title: 'Chapter 7',
-    description: 'Seventh part on applying psycho-logic to brands, business, and life.',
+    title: 'Chapter 7: How to Be an Alchemist',
+    description: 'Practical ways to test counterintuitive ideas and apply psycho-logic in practice.',
     durationSeconds: 1625, // 27:05
     audioSrc: '/audio/chapter-07.mp3',
     image: '/images/chapter-07.svg',
+    summaryPdf: null, // Upload chapter-07-summary.pdf into public/summaries/ and set path here
   },
   {
     id: 9,
@@ -121,12 +141,23 @@ export const CHAPTERS = [
     numberLabel: 'Conclusion',
     shortLabel: 'OUTRO',
     title: 'Conclusion',
-    description: 'Closing thoughts on embracing mystery, experimentation, and creative alchemy.',
+    description: "Bringing logic and psycho-logic together, Chesterton's Fence, and scenting the soap.",
     durationSeconds: 1448, // 24:08
     audioSrc: '/audio/conclusion.mp3',
     image: '/images/conclusion.svg',
+    summaryPdf: '/summaries/conclusion-summary.pdf',
   },
 ];
+
+export const CHAPTERS = BASE_CHAPTERS.map((chapter) => {
+  const extracted = SUMMARY_LOOKUP[chapter.slug] || {};
+  return {
+    ...chapter,
+    summaryPending: Boolean(extracted.isPending || !chapter.summaryPdf),
+    summary: extracted.paragraphs || [],
+    keyTakeaways: extracted.keyTakeaways || [],
+  };
+});
 
 export function getChapterBySlug(slug) {
   return CHAPTERS.find((chapter) => chapter.slug === slug) || null;

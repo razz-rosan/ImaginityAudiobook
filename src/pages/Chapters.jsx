@@ -34,7 +34,7 @@ export default function Chapters() {
               <img
                 src={BOOK_INFO.coverImage}
                 alt={`${BOOK_INFO.title} cover`}
-                className="h-36 w-28 shrink-0 rounded-xl object-cover shadow-md ring-1 ring-neutral-200 sm:h-40 sm:w-32"
+                className="mx-auto h-40 w-32 shrink-0 rounded-xl object-cover shadow-md ring-1 ring-neutral-200 sm:mx-0"
               />
 
               <div className="flex-1">

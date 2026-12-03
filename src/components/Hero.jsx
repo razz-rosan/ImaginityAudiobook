@@ -59,7 +59,7 @@ export default function Hero() {
               <span>Unabridged Audiobook Edition</span>
             </div>
 
-            <h1 className="mt-6 font-editorial text-5xl leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl">
+            <h1 className="mt-6 font-editorial text-4xl min-[380px]:text-5xl leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl">
               {BOOK_INFO.title}
             </h1>
 
